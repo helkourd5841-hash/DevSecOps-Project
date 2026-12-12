@@ -28,8 +28,8 @@ pipeline {
         stage('Scan config (Trivy)') {
             steps {
                 sh 'mkdir -p reports'
-                sh 'trivy config --skip-dirs tests/cas-vulnerables --format json --output reports/trivy-config.json .'
-                sh 'trivy config --skip-dirs tests/cas-vulnerables --severity HIGH,CRITICAL --exit-code 1 .'
+                sh 'trivy config --skip-dirs tests/cas-vulnerables --skip-dirs tests/cas-ia --format json --output reports/trivy-config.json .'
+                sh 'trivy config --skip-dirs tests/cas-vulnerables --skip-dirs tests/cas-ia --severity HIGH,CRITICAL --exit-code 1 .'
             }
         }
 
